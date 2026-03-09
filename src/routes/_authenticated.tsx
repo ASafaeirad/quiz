@@ -9,7 +9,9 @@ function RouteComponent() {
   const { isLoading, isAuthenticated } = useConvexAuth();
 
   if (isLoading) return null;
-  if (!isAuthenticated) return <Navigate to="/auth" />;
+  if (!isAuthenticated) {
+    return <Navigate to="/auth" search={{ redirect: undefined }} />;
+  }
 
   return <Outlet />;
 }

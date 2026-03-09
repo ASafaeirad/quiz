@@ -11,19 +11,19 @@ body {
 :root {
   --font-sans: 'Inter Variable', sans-serif;
 
-  --background: oklch(0.17 0 0);
+  --background: oklch(15% 0.01 280);
   --foreground: oklch(0.985 0 0);
   --background-hover: oklch(1 0 0 / 6%);
 
-  --card: oklch(0.205 0 0);
+  --card: oklch(20% 0.02 280);
   --card-foreground: oklch(0.985 0 0);
 
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(77.925% 0.15804 128.736);
-  --primary-highlight: oklch(0.85 0.21 129);
-  --primary-foreground: oklch(0.27 0.07 132);
+  --primary: oklch(77% 0.15 300);
+  --primary-highlight: oklch(0.85 0.21 300);
+  --primary-foreground: oklch(0.27 0.07 300);
 
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
@@ -36,8 +36,8 @@ body {
   --accent: oklch(0.371 0 0);
   --accent-foreground: oklch(0.985 0 0);
 
-  --destructive: oklch(67.249% 0.17455 21.763 / 0.7);
-  --destructive-foreground: oklch(0.704 0.191 22.216);
+  --destructive: oklch(70% 0.17 20);
+  --destructive-foreground: oklch(70% 0.2 22);
 
   --fire: oklch(79.543% 0.1551 66.647);
 

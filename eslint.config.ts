@@ -24,6 +24,8 @@ export default defineConfig(
     rules: {
       ...convexPlugin.configs.recommended[0].rules,
       'no-await-in-loop': 'off',
+      'max-params': ['error', { max: 5 }],
+      'no-bitwise': 'off',
     },
   },
 );

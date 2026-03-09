@@ -11,6 +11,10 @@
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as migrations from "../migrations.js";
+import type * as quizHelpers from "../quizHelpers.js";
+import type * as quizzes from "../quizzes.js";
+import type * as sessionHelpers from "../sessionHelpers.js";
+import type * as sessions from "../sessions.js";
 
 import type {
   ApiFromModules,
@@ -22,6 +26,10 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   http: typeof http;
   migrations: typeof migrations;
+  quizHelpers: typeof quizHelpers;
+  quizzes: typeof quizzes;
+  sessionHelpers: typeof sessionHelpers;
+  sessions: typeof sessions;
 }>;
 
 /**

@@ -16,14 +16,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border hover:bg-background-hover',
-        ghost: '',
-        primary: 'text-primary hover:bg-background-hover',
-        secondary:
+        'default': 'border hover:bg-background-hover',
+        'ghost': '',
+        'primary': 'text-primary hover:bg-background-hover',
+        'secondary':
           'bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
-        destructive:
-          'focus-visible:ring-destructive/40 bg-destructive-background text-background focus-visible:border-destructive/40 hover:bg-destructive/40',
-        link: 'text-primary underline-offset-4 hover:underline',
+        'destructive':
+          'focus-visible:ring-destructive/40 bg-destructive-background text-background focus-visible:border-destructive/40 hover:bg-destructive/90',
+        'destructive-link':
+          'text-destructive hover:bg-destructive-background/10',
+        'link': 'text-primary underline-offset-4 hover:underline',
       },
       size: {
         'default':

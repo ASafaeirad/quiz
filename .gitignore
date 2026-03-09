@@ -1,0 +1,16 @@
+node_modules/
+
+## TypeScript
+*.tsbuildinfo
+
+## Tanstack Router
+/dist
+/.tanstack
+
+## Storybook
+*storybook.log
+storybook-static
+
+## Env
+.env
+.env.local

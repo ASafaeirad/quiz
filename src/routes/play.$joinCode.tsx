@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { useAuthActions } from '@convex-dev/auth/react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { AppShell } from '#components/AppShell';
+import { Header } from '#components/Header';
 import { Leaderboard } from '#components/Leaderboard';
 import { QuestionSummaryCard } from '#components/QuestionSummaryCard';
 import { api } from '#convex/api';
@@ -122,7 +122,7 @@ function PlayPage() {
 
   if (view === null) {
     return (
-      <AppShell
+      <Header
         eyebrow="Session"
         title={`Session ${normalizedJoinCode} not found`}
         description="Check the code and try again."
@@ -140,14 +140,14 @@ function PlayPage() {
             </Text>
           </CardContent>
         </Card>
-      </AppShell>
+      </Header>
     );
   }
 
   const playerView = view as PlayerViewData;
 
   return (
-    <AppShell
+    <Header
       eyebrow={`Join code ${playerView.joinCode}`}
       title={playerView.title}
       description="Votes stay private until the host reveals or completes the session."
@@ -172,7 +172,7 @@ function PlayPage() {
 
         <PlayerSidebar view={playerView} />
       </div>
-    </AppShell>
+    </Header>
   );
 }
 
@@ -480,12 +480,12 @@ function StatusRow({ label, value }: { label: string; value: string }) {
 
 function LoadingState({ title }: { title: string }) {
   return (
-    <AppShell title={title}>
+    <Header title={title}>
       <Card>
         <CardContent>
           <Text variant="muted">Preparing realtime state…</Text>
         </CardContent>
       </Card>
-    </AppShell>
+    </Header>
   );
 }

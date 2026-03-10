@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { AppShell } from '#components/AppShell';
+import { Header } from '#components/Header';
 import { LiveSessionCard } from '#components/quiz-editor/LiveSessionCard';
 import { QuestionListSection } from '#components/quiz-editor/QuestionListSection';
 import { QuizTitleCard } from '#components/quiz-editor/QuizTitleCard';
@@ -93,27 +93,28 @@ function QuizEditorPage() {
 
   if (data === undefined) {
     return (
-      <AppShell title="Loading quiz…">
+      <Header title="Loading quiz…">
         <Card>
           <CardContent>
             <Text variant="muted">Fetching quiz editor…</Text>
           </CardContent>
         </Card>
-      </AppShell>
+      </Header>
     );
   }
 
   return (
-    <AppShell
-      eyebrow="Quiz editor"
-      title={data.quiz.title}
-      description="Single-choice multiple-choice only. Structure changes are locked while a live session is active."
-      actions={
-        <Link to="/quizzes">
-          <Button>Back to dashboard</Button>
-        </Link>
-      }
-    >
+    <>
+      <Header
+        eyebrow="Quiz editor"
+        title={data.quiz.title}
+        description="Single-choice multiple-choice only. Structure changes are locked while a live session is active."
+        actions={
+          <Link to="/quizzes">
+            <Button>Back to dashboard</Button>
+          </Link>
+        }
+      />
       <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
         <div className="grid gap-4">
           <QuizTitleCard
@@ -146,6 +147,6 @@ function QuizEditorPage() {
           <ValidationCard validationErrors={data.validationErrors} />
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

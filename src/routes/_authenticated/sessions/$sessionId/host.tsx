@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { AppShell } from '#components/AppShell';
+import { Header } from '#components/Header';
 import { CompletedSummarySection } from '#components/host-console/CompletedSummarySection';
 import { CurrentQuestionCard } from '#components/host-console/CurrentQuestionCard';
 import { HostControlsCard } from '#components/host-console/HostControlsCard';
@@ -46,13 +46,13 @@ function HostConsolePage() {
 
   if (view === undefined) {
     return (
-      <AppShell title="Loading host console…">
+      <Header title="Loading host console…">
         <Card>
           <CardContent>
             <Text variant="muted">Connecting to the live session…</Text>
           </CardContent>
         </Card>
-      </AppShell>
+      </Header>
     );
   }
 
@@ -64,7 +64,7 @@ function HostConsolePage() {
     : '0/0';
 
   return (
-    <AppShell
+    <Header
       eyebrow={`Live session ${view.joinCode}`}
       title={view.title}
       description="Advance the room manually. Answered counts update live while votes stay private."
@@ -126,6 +126,6 @@ function HostConsolePage() {
           ) : null}
         </div>
       </div>
-    </AppShell>
+    </Header>
   );
 }

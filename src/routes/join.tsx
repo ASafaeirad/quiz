@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { AppShell } from '#components/AppShell';
+import { Header } from '#components/Header';
 import { Button } from '#ui/Button/Button';
 import { Card, CardContent, CardHeader } from '#ui/Card/Card';
 import { Heading } from '#ui/Heading/Heading';
@@ -29,11 +29,12 @@ function JoinPage() {
   };
 
   return (
-    <AppShell
-      eyebrow="Join"
-      title="Enter a live session"
-      description="Paste the host’s code to enter the room. If you were already in the session, your participant entry will reconnect automatically."
-    >
+    <>
+      <Header
+        eyebrow="Join"
+        title="Enter a live session"
+        description="Paste the host’s code to enter the room. If you were already in the session, your participant entry will reconnect automatically."
+      />
       <Card className="mx-auto w-full max-w-xl">
         <CardHeader className="border-b">
           <Heading level="h2">Join by code</Heading>
@@ -57,6 +58,6 @@ function JoinPage() {
           </form>
         </CardContent>
       </Card>
-    </AppShell>
+    </>
   );
 }

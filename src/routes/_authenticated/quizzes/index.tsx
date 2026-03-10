@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { AppShell } from '#components/AppShell';
+import { Header } from '#components/Header';
 import { api } from '#convex/api';
 import { Badge } from '#ui/Badge/Badge';
 import { Button } from '#ui/Button/Button';
@@ -34,16 +34,17 @@ function QuizListPage() {
   };
 
   return (
-    <AppShell
-      eyebrow="Dashboard"
-      title="Your quizzes"
-      description="Create a quiz, edit its questions, and start a single live session when it is ready."
-      actions={
-        <Button variant="primary" onClick={() => void handleCreate()}>
-          New quiz
-        </Button>
-      }
-    >
+    <>
+      <Header
+        eyebrow="Dashboard"
+        title="Your quizzes"
+        description="Create a quiz, edit its questions, and start a single live session when it is ready."
+        actions={
+          <Button variant="primary" onClick={() => void handleCreate()}>
+            New quiz
+          </Button>
+        }
+      />
       {error ? <Text variant="destructive">{error}</Text> : null}
       <div className="grid gap-4">
         {quizzes === undefined ? (
@@ -115,6 +116,6 @@ function QuizListPage() {
           ))
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

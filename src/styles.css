@@ -21,9 +21,10 @@ body {
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(77% 0.15 300);
+  --primary: oklch(91.225% 0.16337 125.588);
   --primary-highlight: oklch(0.85 0.21 300);
   --primary-foreground: oklch(0.27 0.07 300);
+  accent-color: var(--primary);
 
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);

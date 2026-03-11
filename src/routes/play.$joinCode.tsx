@@ -124,11 +124,12 @@ function PlayPage() {
 
   if (view === null) {
     return (
-      <Header
-        eyebrow="Session"
-        title={`Session ${normalizedJoinCode} not found`}
-        description="Check the code and try again."
-      >
+      <>
+        <Header
+          eyebrow="Session"
+          title={`Session ${normalizedJoinCode} not found`}
+          description="Check the code and try again."
+        />
         <Card>
           <CardContent>
             <Text variant="muted">
@@ -137,18 +138,19 @@ function PlayPage() {
             </Text>
           </CardContent>
         </Card>
-      </Header>
+      </>
     );
   }
 
   const playerView = view as PlayerViewData;
 
   return (
-    <Header
-      eyebrow={`Join code ${playerView.joinCode}`}
-      title={playerView.title}
-      description="Votes stay private until the host reveals or completes the session."
-    >
+    <>
+      <Header
+        eyebrow={`Join code ${playerView.joinCode}`}
+        title={playerView.title}
+        description="Votes stay private until the host reveals or completes the session."
+      />
       <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <PlayerMainPanel
           error={error}
@@ -164,7 +166,7 @@ function PlayPage() {
 
         <PlayerSidebar view={playerView} />
       </div>
-    </Header>
+    </>
   );
 }
 
@@ -362,7 +364,11 @@ function JoinGate({
               value={guestName}
               onChange={event => onGuestNameChange(event.target.value)}
             />
-            <Button variant="primary" onClick={() => onJoin()}>
+            <Button
+              variant="primary"
+              disabled={guestName.trim() === ''}
+              onClick={() => onJoin()}
+            >
               Join as guest
             </Button>
             <div className="border border-border p-3">
@@ -471,12 +477,13 @@ function StatusRow({ label, value }: { label: string; value: string }) {
 
 function LoadingState({ title }: { title: string }) {
   return (
-    <Header title={title}>
+    <>
+      <Header title={title} />
       <Card>
         <CardContent>
           <Text variant="muted">Preparing realtime state…</Text>
         </CardContent>
       </Card>
-    </Header>
+    </>
   );
 }

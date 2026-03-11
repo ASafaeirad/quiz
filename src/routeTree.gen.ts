@@ -9,25 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as JoinRouteImport } from './routes/join'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlayJoinCodeRouteImport } from './routes/play.$joinCode'
-import { Route as AuthenticatedQuizzesIndexRouteImport } from './routes/_authenticated/quizzes/index'
 import { Route as AuthenticatedQuizzesQuizIdRouteImport } from './routes/_authenticated/quizzes/$quizId'
 import { Route as AuthenticatedSessionsSessionIdHostRouteImport } from './routes/_authenticated/sessions/$sessionId/host'
 
-const JoinRoute = JoinRouteImport.update({
-  id: '/join',
-  path: '/join',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -42,12 +29,6 @@ const PlayJoinCodeRoute = PlayJoinCodeRouteImport.update({
   path: '/play/$joinCode',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedQuizzesIndexRoute =
-  AuthenticatedQuizzesIndexRouteImport.update({
-    id: '/quizzes/',
-    path: '/quizzes/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
 const AuthenticatedQuizzesQuizIdRoute =
   AuthenticatedQuizzesQuizIdRouteImport.update({
     id: '/quizzes/$quizId',
@@ -63,88 +44,50 @@ const AuthenticatedSessionsSessionIdHostRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/join': typeof JoinRoute
   '/play/$joinCode': typeof PlayJoinCodeRoute
   '/quizzes/$quizId': typeof AuthenticatedQuizzesQuizIdRoute
-  '/quizzes/': typeof AuthenticatedQuizzesIndexRoute
   '/sessions/$sessionId/host': typeof AuthenticatedSessionsSessionIdHostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/join': typeof JoinRoute
   '/play/$joinCode': typeof PlayJoinCodeRoute
   '/quizzes/$quizId': typeof AuthenticatedQuizzesQuizIdRoute
-  '/quizzes': typeof AuthenticatedQuizzesIndexRoute
   '/sessions/$sessionId/host': typeof AuthenticatedSessionsSessionIdHostRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/join': typeof JoinRoute
   '/play/$joinCode': typeof PlayJoinCodeRoute
   '/_authenticated/quizzes/$quizId': typeof AuthenticatedQuizzesQuizIdRoute
-  '/_authenticated/quizzes/': typeof AuthenticatedQuizzesIndexRoute
   '/_authenticated/sessions/$sessionId/host': typeof AuthenticatedSessionsSessionIdHostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
-    | '/join'
     | '/play/$joinCode'
     | '/quizzes/$quizId'
-    | '/quizzes/'
     | '/sessions/$sessionId/host'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/auth'
-    | '/join'
-    | '/play/$joinCode'
-    | '/quizzes/$quizId'
-    | '/quizzes'
-    | '/sessions/$sessionId/host'
+  to: '/' | '/play/$joinCode' | '/quizzes/$quizId' | '/sessions/$sessionId/host'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
-    | '/auth'
-    | '/join'
     | '/play/$joinCode'
     | '/_authenticated/quizzes/$quizId'
-    | '/_authenticated/quizzes/'
     | '/_authenticated/sessions/$sessionId/host'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  JoinRoute: typeof JoinRoute
   PlayJoinCodeRoute: typeof PlayJoinCodeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/join': {
-      id: '/join'
-      path: '/join'
-      fullPath: '/join'
-      preLoaderRoute: typeof JoinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -166,13 +109,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayJoinCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/quizzes/': {
-      id: '/_authenticated/quizzes/'
-      path: '/quizzes'
-      fullPath: '/quizzes/'
-      preLoaderRoute: typeof AuthenticatedQuizzesIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
     '/_authenticated/quizzes/$quizId': {
       id: '/_authenticated/quizzes/$quizId'
       path: '/quizzes/$quizId'
@@ -192,13 +128,11 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedQuizzesQuizIdRoute: typeof AuthenticatedQuizzesQuizIdRoute
-  AuthenticatedQuizzesIndexRoute: typeof AuthenticatedQuizzesIndexRoute
   AuthenticatedSessionsSessionIdHostRoute: typeof AuthenticatedSessionsSessionIdHostRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedQuizzesQuizIdRoute: AuthenticatedQuizzesQuizIdRoute,
-  AuthenticatedQuizzesIndexRoute: AuthenticatedQuizzesIndexRoute,
   AuthenticatedSessionsSessionIdHostRoute:
     AuthenticatedSessionsSessionIdHostRoute,
 }
@@ -210,8 +144,6 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  AuthRoute: AuthRoute,
-  JoinRoute: JoinRoute,
   PlayJoinCodeRoute: PlayJoinCodeRoute,
 }
 export const routeTree = rootRouteImport

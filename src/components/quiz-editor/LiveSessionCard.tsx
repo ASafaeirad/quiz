@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader } from '#ui/Card/Card';
 import { Heading } from '#ui/Heading/Heading';
 import { Text } from '#ui/Text/Text';
 
+import { Input } from '../../lib/form/TextField';
+
 interface ActiveSessionSummary {
   joinCode: string;
   sessionId: string;
@@ -52,7 +54,7 @@ export function LiveSessionCard({
         ) : (
           <>
             <label className="flex items-center gap-2 border border-border p-3">
-              <input
+              <Input
                 aria-label="Reveal after each question"
                 checked={revealMode === 'per_question'}
                 name="revealMode"
@@ -68,7 +70,7 @@ export function LiveSessionCard({
               </div>
             </label>
             <label className="flex items-center gap-2 border border-border p-3">
-              <input
+              <Input
                 aria-label="Hide results until the end"
                 checked={revealMode === 'final_only'}
                 name="revealMode"

@@ -1,11 +1,10 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Header } from '#components/Header';
 import { LiveSessionCard } from '#components/quiz-editor/LiveSessionCard';
 import { QuestionListSection } from '#components/quiz-editor/QuestionListSection';
 import { QuizTitleCard } from '#components/quiz-editor/QuizTitleCard';
 import { ValidationCard } from '#components/quiz-editor/ValidationCard';
 import { api } from '#convex/api';
-import { Button } from '#ui/Button/Button';
 import { Card, CardContent } from '#ui/Card/Card';
 import { Text } from '#ui/Text/Text';
 import { useMutation, useQuery } from 'convex/react';
@@ -109,11 +108,6 @@ function QuizEditorPage() {
         eyebrow="Quiz editor"
         title={data.quiz.title}
         description="Single-choice multiple-choice only. Structure changes are locked while a live session is active."
-        actions={
-          <Link to="/quizzes">
-            <Button>Back to dashboard</Button>
-          </Link>
-        }
       />
       <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
         <div className="grid gap-4">

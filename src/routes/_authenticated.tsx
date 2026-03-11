@@ -10,7 +10,7 @@ function RouteComponent() {
 
   if (isLoading) return null;
   if (!isAuthenticated) {
-    return <Navigate to="/auth" search={{ redirect: undefined }} />;
+    return <Navigate to="/" />;
   }
 
   return <Outlet />;

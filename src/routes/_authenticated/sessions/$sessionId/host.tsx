@@ -64,23 +64,18 @@ function HostConsolePage() {
     : '0/0';
 
   return (
-    <Header
-      eyebrow={`Live session ${view.joinCode}`}
-      title={view.title}
-      description="Advance the room manually. Answered counts update live while votes stay private."
-      actions={
-        <>
-          <Link to="/quizzes/$quizId" params={{ quizId: view.quizId }}>
-            <Button>Back to editor</Button>
-          </Link>
-          <Button
-            onClick={() => void navigator.clipboard.writeText(view.joinCode)}
-          >
-            Copy code
-          </Button>
-        </>
-      }
-    >
+    <>
+      <Header
+        eyebrow={`Live session ${view.joinCode}`}
+        title={view.title}
+        description="Advance the room manually. Answered counts update live while votes stay private."
+      />
+      <Link to="/quizzes/$quizId" params={{ quizId: view.quizId }}>
+        <Button>Back to editor</Button>
+      </Link>
+      <Button onClick={() => void navigator.clipboard.writeText(view.joinCode)}>
+        Copy code
+      </Button>
       <div className="grid gap-4 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="grid gap-4">
           <HostControlsCard
@@ -126,6 +121,6 @@ function HostConsolePage() {
           ) : null}
         </div>
       </div>
-    </Header>
+    </>
   );
 }

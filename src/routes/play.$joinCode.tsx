@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 
 import { useAuthActions } from '@convex-dev/auth/react';
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { Header } from '#components/Header';
 import { Leaderboard } from '#components/Leaderboard';
 import { QuestionSummaryCard } from '#components/QuestionSummaryCard';
@@ -20,6 +20,8 @@ import { useConvexAuth, useMutation, useQuery } from 'convex/react';
 import { useCallback, useEffect, useState } from 'react';
 
 import type { Id } from '../../convex/_generated/dataModel';
+
+import { Input } from '../lib/form/TextField';
 
 type SessionQuestionSummary = ComponentProps<
   typeof QuestionSummaryCard
@@ -126,11 +128,6 @@ function PlayPage() {
         eyebrow="Session"
         title={`Session ${normalizedJoinCode} not found`}
         description="Check the code and try again."
-        actions={
-          <Link to="/join">
-            <Button>Try another code</Button>
-          </Link>
-        }
       >
         <Card>
           <CardContent>
@@ -151,11 +148,6 @@ function PlayPage() {
       eyebrow={`Join code ${playerView.joinCode}`}
       title={playerView.title}
       description="Votes stay private until the host reveals or completes the session."
-      actions={
-        playerView.participant ? (
-          <Badge variant="primary">{playerView.participant.displayName}</Badge>
-        ) : null
-      }
     >
       <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <PlayerMainPanel
@@ -365,8 +357,7 @@ function JoinGate({
           </>
         ) : (
           <>
-            <input
-              className="border border-border bg-background px-3 py-2 outline-none focus:border-primary"
+            <Input
               placeholder="Your nickname"
               value={guestName}
               onChange={event => onGuestNameChange(event.target.value)}

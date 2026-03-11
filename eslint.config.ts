@@ -16,6 +16,10 @@ export default defineConfig(
     },
     rules: {
       '@eslint-react/no-children-prop': 'off',
+      'jsx-a11y/label-has-associated-control': [
+        'error',
+        { controlComponents: ['Input', 'Textarea'] },
+      ],
     },
   },
   {
